@@ -1,0 +1,4 @@
+{
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "out"
+}  // cuz my code was not getting the packages correct, so did this
