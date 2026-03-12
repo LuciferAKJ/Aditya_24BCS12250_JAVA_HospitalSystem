@@ -6,7 +6,7 @@ public class Patient {
     private int age;
     private String disease;
 
-    public Patient(int patientId, String patientName, int age, String disease)
+    public Patient(int patientId,String patientName,int age,String disease)
     {
         this.patientId = patientId;
         this.patientName = patientName;
@@ -15,23 +15,38 @@ public class Patient {
     }
 
     public int getPatientId()     
-    { return patientId; }
+    {
+        return patientId;
+    }
     public String getPatientName()
-    { return patientName; }
+    { 
+        return patientName; 
+    }
     public int getAge()
-    { return age; }
+    { 
+        return age; 
+    }
     public String getDisease()
-    { return disease; }
+    { 
+        return disease;
+    }
 
     public void setPatientId(int patientId)
-    { this.patientId = patientId; }
+    { 
+        this.patientId = patientId;
+    }
     public void setPatientName(String patientName)
-    { this.patientName = patientName; }
+    {
+        this.patientName = patientName;
+    }
     public void setAge(int age)
-    { this.age = age; }
+    {
+        this.age = age;
+    }
     public void setDisease(String disease)
-    { this.disease = disease; }
-
+    {
+        this.disease = disease;
+    }
     public void displayPatient() 
     {
         System.out.println("Patient ID:" + patientId);
@@ -42,6 +57,6 @@ public class Patient {
     @Override
     public String toString()
     {
-        return patientId + "," + patientName + "," + age + "," + disease;
+        return patientId+","+patientName+","+age+","+disease;
     }
 }

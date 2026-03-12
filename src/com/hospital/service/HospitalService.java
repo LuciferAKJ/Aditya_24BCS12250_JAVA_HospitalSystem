@@ -8,27 +8,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HospitalService {
-
     private static final String FILE_NAME = "patients.txt";
     public void addPatient(Patient p) throws DuplicatePatientException 
     {
         if (patientExists(p.getPatientId())) 
         {
             throw new DuplicatePatientException(
-                "Patient with ID " + p.getPatientId() + " already exists!");
+                "Patient with ID"+p.getPatientId()+"already exists!");
         }
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME, true)))
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME,true)))
         {
             bw.write(p.toString());
             bw.newLine();
             System.out.println("Patient record added successfully.");
             if (p.getAge() > 60 && p.getDisease().equalsIgnoreCase("Heart Problem")) {
-                System.out.println("*** ALERT: Priority Patient- Attention Required ***");
+                System.out.println("ALERT: Priority Patient- Attention Required..");
             }
         } 
         catch (IOException e) 
         {
-            System.out.println("Error writing to file: " + e.getMessage());
+            System.out.println("Error writing to file:"+e.getMessage());
         }
     }
     public Patient searchPatient(int patientId) throws PatientNotFoundException
@@ -42,7 +41,7 @@ public class HospitalService {
             }
         }
         throw new PatientNotFoundException(
-            "Patient with ID " + patientId + " not found!");
+            "Patient with ID"+patientId+"not found!");
     }
     public void displayPatients()
     {
@@ -61,7 +60,7 @@ public class HospitalService {
     private boolean patientExists(int patientId)
     {
         List<Patient> patients = loadAllPatients();
-        for (Patient p : patients)
+        for (Patient p:patients)
         {
             if (p.getPatientId() == patientId)
             {
@@ -82,21 +81,20 @@ public class HospitalService {
             {
                 line = line.trim();
                 if (line.isEmpty()) continue;
-
-                String[] parts = line.split(",", 4);
-                if (parts.length == 4)
+                String[] parts = line.split(",",4);
+                if (parts.length==4)
                 {
                     int id  = Integer.parseInt(parts[0].trim());
                     String name = parts[1].trim();
                     int age = Integer.parseInt(parts[2].trim());
                     String disease = parts[3].trim();
-                    list.add(new Patient(id, name, age, disease));
+                    list.add(new Patient(id,name,age,disease));
                 }
             }
         }
         catch (IOException e)
         {
-            System.out.println("Error reading file: " + e.getMessage());
+            System.out.println("Error reading file:"+e.getMessage());
         }
         return list;
     }

@@ -40,46 +40,53 @@ public class Main {
         try {
             System.out.print("Enter Patient ID: ");
             int id = readInt();
+
             System.out.print("Enter Patient Name: ");
             String name = scanner.nextLine().trim();
+
             System.out.print("Enter Age: ");
             int age = readInt();
             validateAge(age);
+
             System.out.print("Enter Disease: ");
             String disease = scanner.nextLine().trim();
+
             Patient patient = new Patient(id, name, age, disease);
             service.addPatient(patient);
-        } catch (InvalidAgeException e)
+        }
+        catch (InvalidAgeException e)
         {
-            System.out.println("Invalid Age Error: " + e.getMessage());
+            System.out.println("Invalid Age Error:"+ e.getMessage());
         } 
         catch (DuplicatePatientException e)
         {
-            System.out.println("Duplicate Patient Error: " + e.getMessage());
+            System.out.println("Duplicate Patient Error:"+ e.getMessage());
         }
     }
-    private static void displayPatients() {
+    private static void displayPatients()
+    {
         service.displayPatients();
     }
-    private static void searchPatient() {
+    private static void searchPatient()
+    {
         try {
-            System.out.print("Enter Patient ID to search: ");
+            System.out.print("Enter Patient ID to search:");
             int id = readInt();
             Patient found = service.searchPatient(id);
-            System.out.println("\n--- Patient Found ---");
+            System.out.println("\n Patient Found ");
             found.displayPatient();
         }
         catch (PatientNotFoundException e) 
         {
-            System.out.println("Search Error: " + e.getMessage());
+            System.out.println("Search Error:"+ e.getMessage());
         }
     }
     private static void validateAge(int age) throws InvalidAgeException 
     {
-        if (age < 0 || age > 120) 
+        if (age<0 || age>120) 
         {
             throw new InvalidAgeException(
-                "Age must be between 0 and 120. Provided: " + age);
+                "Age must be between 0 and 100.Provided:"+ age);
         }
     }
     private static int readInt()
